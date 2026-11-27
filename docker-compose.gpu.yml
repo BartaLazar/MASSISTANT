@@ -1,0 +1,13 @@
+# Adds NVIDIA GPU access to the training container. Needs an NVIDIA GPU, its driver,
+# and the NVIDIA Container Toolkit (Linux) or Docker Desktop with WSL 2 (Windows).
+# Use together with docker-compose.yml:
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+services:
+  massistant-train:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

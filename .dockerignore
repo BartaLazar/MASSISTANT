@@ -1,0 +1,19 @@
+# Kept out of the image. With docker compose, the repository folder is shared with
+# the container anyway, so data and models are still available inside it.
+.git
+**/.ipynb_checkpoints
+**/__pycache__
+**/.DS_Store
+.idea
+.venv
+
+# Datasets and generated data (can be large; NIST data may not be redistributed)
+Dataset/**
+!Dataset/readme.md
+!Dataset/Mass_spectra/readme.md
+!Dataset/example_data.csv
+**/*.pkl
+
+# Trained model weights
+**/*.pt
+**/*.keras

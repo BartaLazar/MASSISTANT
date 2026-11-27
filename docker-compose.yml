@@ -1,0 +1,16 @@
+services:
+  massistant-train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: massistant:train
+    container_name: massistant_train
+    ports:
+      # Only reachable from this computer
+      - "127.0.0.1:8888:8888"
+    volumes:
+      # The repository folder is shared with the container: your dataset, the
+      # featurized data and the trained models are saved in this folder on your computer.
+      - ./:/MASSISTANT
+    # More shared memory for PyTorch data loading
+    shm_size: "2gb"

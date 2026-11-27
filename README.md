@@ -19,7 +19,9 @@ The models are trained on EI mass spectra and the encoded SELFIES representation
 4) To train your models, use `Code/Full_systems/Selfies_Mol/Multitask_Classifier/SELFIES_multitask_tuner.ipynb`. This notebook will train the model and save it in the `Models` folder.
 
 ## Predict SELFIES representation from mass spectra
-Will be available soon.
+Switch to the [`prediction-preview-1.0`](https://github.com/BartaLazar/MASSISTANT/tree/prediction-preview-1.0) branch to see how prediction works.
+
+**Note:** no trained models are included. The model weights cannot be distributed, so the prediction notebook on that branch shows the saved results of an example run, but it cannot predict new spectra without your own trained models.
 
 ## Files in this folder
 `.env` contains environment variables for the project. You can modify the variables to your needs, but it is not necessary. Only adjust them when you are familiar with the project structure and the functioning of the code.
@@ -28,8 +30,24 @@ Will be available soon.
 ## Find out more
 Read our publication MASSISTANT: A Deep Learning Model for De Novo Molecular Structure Prediction from EI‑MS Spectra via SELFIES Encoding at this [link](https://www.sciencedirect.com/science/article/pii/S002196732500562X#refdata001).
 
-## Docker image
-A Docker image containing the environment and the files will be available soon.
+## Docker image for training
+The `Dockerfile` and `docker-compose.yml` in this repository build an image with everything needed to clean the data, featurize the SELFIES and train the models (Python 3.11, PyTorch with CUDA 12 support, DeepChem, RDKit, SELFIES, JupyterLab).
+
+1) Install [Docker](https://docs.docker.com/get-started/get-docker/) (on Windows and macOS: Docker Desktop) and start it.
+2) Open a terminal in this repository folder and build and start the container:
+   - with an NVIDIA GPU (needs the NVIDIA driver, plus the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html) on Linux or Docker Desktop with WSL 2 on Windows):
+     ```
+     docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build
+     ```
+   - without a GPU (training is much slower):
+     ```
+     docker compose up -d --build
+     ```
+   The first build downloads and installs everything and takes a while.
+3) Open **http://127.0.0.1:8888/lab?token=MASSISTANT** in your browser and follow the steps in "Train your own model".
+4) Stop the container with `docker compose stop` and start it again with `docker compose start`.
+
+The repository folder is shared with the container: your dataset, the featurized data and the trained models are saved in this folder on your computer and are kept when the container stops or is removed.
 
 ## Quote
 J. Mommers, L. Barta, M. Pietrasik, and A. Wilbik, “MASSISTANT: A Deep Learning Model for De Novo Molecular Structure Prediction from EI‑MS Spectra via SELFIES Encoding,” Journal of Chromatography A, p. 466216, Jul. 2025, doi: 10.1016/j.chroma.2025.466216.
