@@ -13,10 +13,19 @@ MASSISTANT is a tool for predicting de novo SELFIES representation of a molecule
 The models are trained on EI mass spectra and the encoded SELFIES representation of the corresponding molecule. No matter how SELFIES parts are put together, it will always result in a valid molecule. Using this property of SELFIES, the model predicts SELFIES parts from a mass spectrum. These SELFIES parts together will provide the predicted molecule.
 
 ## Train your own model
-1) Import your dataset in the `Dataset` folder.
-2) Use `Code/data_cleaning.ipynb` to clean your dataset. It will create the `.csv` files which will be necessary to train your models. Before running it, set `PATH` at the top of the notebook to your dataset.
-3) Encode the SELFIES representation of your dataset using `Code/Full_systems/Selfies_Mol/Featurization/selfies_featurization_one_hot.ipynb`. A one-hot encoding of the SELFIES representation is necessary to train the models. This notebook will also generate the train and test data for the model.
-4) To train your models, use `Code/Full_systems/Selfies_Mol/Multitask_Classifier/SELFIES_multitask_tuner.ipynb`. This notebook will train the model and save it in the `Models` folder.
+**For a detailed step-by-step guide, from cleaning the dataset to predicting with your trained model, see [TRAINING.md](TRAINING.md).** The short version:
+
+The easiest way to get all the needed libraries is the Docker container described in "Docker image for training" below. Run the notebooks in this order, each from its own folder; each step uses the output of the previous one. The readme file in each folder describes its files in more detail.
+
+1) Import your dataset in the `Dataset` folder, as a `.csv` or `.pkl` file. It must have the same columns as `Dataset/example_data.csv` (see `Dataset/readme.md`).
+2) Use `Code/data_cleaning.ipynb` to clean your dataset. Before running it, set `PATH` at the top of the notebook to your dataset (relative to the `Code` folder, for example `"../Dataset/my_dataset.csv"`). It creates `Dataset/Mass_spectra/cleaned_df.csv`, which is necessary to train your models.
+3) Encode the SELFIES representation of your dataset using `Code/Full_systems/Selfies_Mol/Featurization/selfies_featurization_one_hot.ipynb`. A one-hot encoding of the SELFIES representation is necessary to train the models. This notebook also creates the SELFIES dictionary (`selfies_group_dict.json`) and the train and test data for the model. Afterwards, set `ENCODING_BITS` in `.env` to the number of entries in `selfies_group_dict.json`.
+4) To train your models, use `Code/Full_systems/Selfies_Mol/Multitask_Classifier/SELFIES_multitask_tuner.ipynb`. In its last cell, give your models a name (`model_name_`) and either:
+   - set `rounds` to the number of models to train with random hyperparameters, or
+   - describe the models to train in `manual_combinations` and pass `manual_combinations=manual_combinations` (with `rounds=0`).
+
+   As provided (`rounds=0` and no combinations), the cell trains nothing. Each model is trained, evaluated on the test set and saved in `Code/Full_systems/Selfies_Mol/Multitask_Classifier/Models`.
+5) Run `Code/Full_systems/Selfies_Mol/Multitask_Classifier/Utils/global_summary_creator.ipynb` to compare the trained models in `Models/global_summary.csv`.
 
 ## Predict SELFIES representation from mass spectra
 Switch to the [`prediction-preview-1.0`](https://github.com/BartaLazar/MASSISTANT/tree/prediction-preview-1.0) branch to see how prediction works.
