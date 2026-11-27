@@ -14,7 +14,7 @@ The models are trained on EI mass spectra and the encoded SELFIES representation
 
 ## Train your own model
 1) Import your dataset in the `Dataset` folder.
-2) Use `Code/dataset_cleaning.py` to clean your dataset. It will create the `.csv` files which will be necessary to train your models. Before running it, update the path to your dataset in the script.
+2) Use `Code/data_cleaning.ipynb` to clean your dataset. It will create the `.csv` files which will be necessary to train your models. Before running it, set `PATH` at the top of the notebook to your dataset.
 3) Encode the SELFIES representation of your dataset using `Code/Full_systems/Selfies_Mol/Featurization/selfies_featurization_one_hot.ipynb`. A one-hot encoding of the SELFIES representation is necessary to train the models. This notebook will also generate the train and test data for the model.
 4) To train your models, use `Code/Full_systems/Selfies_Mol/Multitask_Classifier/SELFIES_multitask_tuner.ipynb`. This notebook will train the model and save it in the `Models` folder.
 
@@ -25,7 +25,7 @@ Switch to the [`prediction-preview-1.0`](https://github.com/BartaLazar/MASSISTAN
 
 ## Files in this folder
 `.env` contains environment variables for the project. You can modify the variables to your needs, but it is not necessary. Only adjust them when you are familiar with the project structure and the functioning of the code.
-`.rootfloder` is a marker file to indicate the root folder of the project. It is used by the scripts to navigate to the root folder of the project. **Do not delete this file.**
+`.rootfolder` is a marker file to indicate the root folder of the project. It is used by the scripts to navigate to the root folder of the project. **Do not delete this file.**
 
 ## Find out more
 Read our publication MASSISTANT: A Deep Learning Model for De Novo Molecular Structure Prediction from EI‑MS Spectra via SELFIES Encoding at this [link](https://www.sciencedirect.com/science/article/pii/S002196732500562X#refdata001).
