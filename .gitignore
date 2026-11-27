@@ -4,35 +4,10 @@
 
 .venv/
 
-# Ignore the models
-*.keras
+# ignore models
 *.pt
 
-# Ignore .done
-*.done
-
-# Ignore .ipynb_checkpoints
-.ipynb_checkpoints/
-
-
-# Ignore the models
-/Model/
-Code/Model/*
-#Code/Full_systems/Selfies_Mol/Multitask_Classifier/Models/*
-
-# Ignore the logs
-*.log
-
-# Ignor useless files
-todo.md
-
-## Exceptions
-
-# Allow csv files in this directory, since they only contain the model's performance
-!Code/Full_systems/Selfies_Mol/Multitask_Classifier/Models/**/*.csv
-
-
-## Created by https://www.toptal.com/developers/gitignore/api/pycharm
+# Created by https://www.toptal.com/developers/gitignore/api/pycharm
 # Edit at https://www.toptal.com/developers/gitignore?templates=pycharm
 
 ### PyCharm ###
@@ -149,3 +124,26 @@ fabric.properties
 .idea/**/azureSettings.xml
 
 # End of https://www.toptal.com/developers/gitignore/api/pycharm
+/Model/
+
+### MASSISTANT: never publish ###
+# Trained model weights may not be published
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.pkl
+*.joblib
+*.safetensors
+# Test-set predictions list NIST molecules (commercial dataset)
+*_predictions.csv
+# Local-only folders and files
+_unused/
+.remember/
+last_logs.log
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+.virtual_documents/
